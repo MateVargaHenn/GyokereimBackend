@@ -8,7 +8,9 @@ internal sealed class Service : Entity
     internal string ShortDescription { get; private set; } = null!;
     internal string Description { get; private set; } = null!;
     internal string Slug { get; private set; } = null!;
+    internal decimal? OriginalPrice { get; private set; } = 0.0m;
     internal decimal Price { get; private set; } = 0.0m;
+    internal bool IsUniquePrice { get; private set; }
     internal int OrderNumber { get; private set; } = 0;
     internal ServiceStatusCode ServiceStatusCode { get; private set; } = ServiceStatusCode.Inactive;
     private readonly List<Order> _orders = [];
@@ -17,49 +19,61 @@ internal sealed class Service : Entity
         _orders;
 
     public static Service Create(
-        string name,
-        string shortDescription,
-        string description,
-        string slug,
-        decimal price,
-        int orderNumber,
-        ServiceStatusCode serviceStatusCode)
+    string name,
+    string shortDescription,
+    string description,
+    string slug,
+    decimal price,
+    int orderNumber,
+    ServiceStatusCode serviceStatusCode,
+    bool isUniquePrice = false,
+    decimal? originalPrice = null)
     {
-        if (string.IsNullOrWhiteSpace(name))
+        Service service = new();
+
+        service.ChangeName(name);
+        service.ChangeShortDescription(shortDescription);
+        service.ChangeDescription(description);
+        service.ChangeSlug(slug);
+        service.ChangeStatus(serviceStatusCode);
+        service.ChangeOrderNumber(orderNumber);
+
+        service.ChangePricing(
+            price,
+            originalPrice ?? price,
+            isUniquePrice
+        );
+
+        return service;
+    }
+
+    public void ChangePricing(
+    decimal price,
+    decimal? originalPrice,
+    bool isUniquePrice)
+    {
+        if (isUniquePrice)
         {
-            throw new InvalidServiceNameException();
+            IsUniquePrice = true;
+            OriginalPrice = null;
+            Price = 0m;
+
+            return;
         }
-        if (string.IsNullOrWhiteSpace(shortDescription))
-        {
-            throw new InvalidServiceShortDescriptionException();
-        }
-        if (string.IsNullOrWhiteSpace(description))
-        {
-            throw new InvalidServiceDescriptionException();
-        }
-        if (string.IsNullOrWhiteSpace(slug))
-        {
-            throw new InvalidServiceSlugException();
-        }
+
         if (price <= 0)
         {
             throw new InvalidServicePriceException();
         }
-        if (!System.Enum.IsDefined(typeof(ServiceStatusCode), serviceStatusCode))
+
+        if (originalPrice.HasValue && originalPrice.Value <= 0)
         {
-            throw new InvalidServiceStatusCodeException();
+            throw new InvalidServicePriceException();
         }
 
-        return new Service
-        {
-            Name = name,
-            ShortDescription = shortDescription,
-            Description = description,
-            Slug = slug,
-            Price = price,
-            OrderNumber = orderNumber,
-            ServiceStatusCode = serviceStatusCode
-        };
+        IsUniquePrice = false;
+        OriginalPrice = originalPrice;
+        Price = price;
     }
 
     public void ChangeName(string name)
@@ -104,15 +118,11 @@ internal sealed class Service : Entity
         Slug = slug;
     }
 
-    public void ChangePrice(decimal price)
-    {
-        if (price <= 0)
-        {
-            throw new InvalidServicePriceException();
-        }
-
-        Price = price;
-    }
+    public void ChangePrice(decimal price) => ChangePricing(
+            price,
+            OriginalPrice ?? Price,
+            IsUniquePrice
+        );
 
     public void ChangeStatus(
         ServiceStatusCode serviceStatusCode)

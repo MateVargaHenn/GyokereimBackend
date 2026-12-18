@@ -27,6 +27,14 @@ internal sealed class ServiceConfiguration
             .HasPrecision(18, 2)
             .IsRequired();
 
+        builder.Property(x => x.OriginalPrice)
+            .HasPrecision(18, 2)
+            .IsRequired(false);
+
+        builder.Property(x => x.IsUniquePrice)
+            .HasDefaultValue(false)
+            .IsRequired();
+
         builder
             .Property(x => x.OrderNumber)
             .IsRequired();
@@ -36,5 +44,6 @@ internal sealed class ServiceConfiguration
 
         builder.HasIndex(x => x.Slug)
             .IsUnique();
+
     }
 }

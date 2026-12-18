@@ -1,4 +1,5 @@
-﻿namespace Modules.Service.Messaging;
+﻿
+namespace Modules.Service.Messaging;
 
 internal sealed class CreateServiceCommandHandler(
     ServiceDbContext context)
@@ -11,13 +12,16 @@ internal sealed class CreateServiceCommandHandler(
         CreateServiceDto dto = command.ServiceDto;
 
         var service = Domain.Service.Create(
-            dto.Name,
-            dto.ShortDescription,
-            dto.Description,
-            dto.Slug,
-            dto.Price,
-            dto.OrderNumber,
-            dto.ServiceStatusCode);
+            name: dto.Name,
+            shortDescription: dto.ShortDescription,
+            description: dto.Description,
+            slug: dto.Slug,
+            price: dto.Price,
+            orderNumber: dto.OrderNumber,
+            serviceStatusCode: dto.ServiceStatusCode,
+            isUniquePrice: dto.IsUniquePrice,
+            originalPrice: dto.OriginalPrice
+        );
 
         context.Services.Add(service);
 

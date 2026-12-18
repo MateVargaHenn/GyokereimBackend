@@ -1,7 +1,4 @@
-﻿using Common.SharedKernel.Messaging;
-using Modules.Service.Contracts;
-
-namespace Modules.Service.Messaging;
+﻿namespace Modules.Service.Messaging;
 
 internal sealed class ServiceQueryHandler(ServiceDbContext context) : IQueryHandler<ServiceQuery, ServiceDto>
 {
@@ -14,6 +11,6 @@ internal sealed class ServiceQueryHandler(ServiceDbContext context) : IQueryHand
             return Result.Failure<ServiceDto>(Error.NotFound);
         }
 
-        return Result<ServiceDto>.Success(new ServiceDto(service.Name, service.Slug, service.ShortDescription, service.Description, service.Price));
+        return Result<ServiceDto>.Success(new ServiceDto(service.Name, service.Slug, service.ShortDescription, service.Description, service.Price, service.OriginalPrice, service.IsUniquePrice));
     }
 }

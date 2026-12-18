@@ -1,6 +1,5 @@
 ﻿namespace Modules.Service.Contracts;
 
-
 public sealed record AdminServiceDto(
     int Id,
     string Name,
@@ -9,4 +8,6 @@ public sealed record AdminServiceDto(
     string Description,
     decimal Price,
     int OrderNumber,
-    ServiceStatusCode ServiceStatusCode);
+    ServiceStatusCode ServiceStatusCode,
+    decimal? OriginalPrice,
+    bool IsUniquePrice);

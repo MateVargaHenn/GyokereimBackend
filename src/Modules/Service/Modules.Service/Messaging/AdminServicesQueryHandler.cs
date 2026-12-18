@@ -1,8 +1,4 @@
-﻿
-
-
-
-namespace Modules.Service.Messaging;
+﻿namespace Modules.Service.Messaging;
 
 internal sealed class AdminServicesQueryHandler(
     ServiceDbContext context)
@@ -27,7 +23,9 @@ internal sealed class AdminServicesQueryHandler(
                         x.Description,
                         x.Price,
                         x.OrderNumber,
-                        x.ServiceStatusCode))
+                        x.ServiceStatusCode,
+                        x.OriginalPrice,
+                        x.IsUniquePrice))
                 .ToListAsync(cancellationToken);
 
         return Result<List<AdminServiceDto>>

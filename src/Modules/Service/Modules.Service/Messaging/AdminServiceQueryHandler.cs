@@ -13,15 +13,17 @@ internal sealed class AdminServiceQueryHandler(
                 .AsNoTracking()
                 .Where(x => x.Id == request.Id)
                 .Select(x =>
-                    new AdminServiceDto(
-                        x.Id,
-                        x.Name,
-                        x.Slug,
-                        x.ShortDescription,
-                        x.Description,
-                        x.Price,
-                        x.OrderNumber,
-                        x.ServiceStatusCode))
+                        new AdminServiceDto(
+                            x.Id,
+                            x.Name,
+                            x.Slug,
+                            x.ShortDescription,
+                            x.Description,
+                            x.Price,
+                            x.OrderNumber,
+                            x.ServiceStatusCode,
+                            x.OriginalPrice,
+                            x.IsUniquePrice))
                 .FirstOrDefaultAsync(cancellationToken);
 
         if (service is null)

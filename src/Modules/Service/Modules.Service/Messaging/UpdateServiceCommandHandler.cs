@@ -34,8 +34,10 @@ internal sealed class UpdateServiceCommandHandler(
         service.ChangeSlug(
             dto.Slug);
 
-        service.ChangePrice(
-            dto.Price);
+        service.ChangePricing(
+            price: dto.Price,
+            originalPrice: dto.OriginalPrice,
+            isUniquePrice: dto.IsUniquePrice);
 
         service.ChangeOrderNumber(dto.OrderNumber);
 

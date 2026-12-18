@@ -5,6 +5,8 @@ public sealed record CreateServiceDto(
     string ShortDescription,
     string Description,
     string Slug,
+    decimal? OriginalPrice,
     decimal Price,
     int OrderNumber,
-    ServiceStatusCode ServiceStatusCode);
+    ServiceStatusCode ServiceStatusCode,
+    bool IsUniquePrice);
