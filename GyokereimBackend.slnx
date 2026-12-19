@@ -43,6 +43,7 @@
   </Folder>
   <Folder Name="/tools/" />
   <Folder Name="/tests/">
+    <Project Path="tests/Modules.Authentication.Tests/Modules.Authentication.Tests.csproj" />
     <Project Path="tests/Modules.Service.Tests/Modules.Service.Tests.csproj" />
   </Folder>
   <Project Path="docker-compose.dcproj">

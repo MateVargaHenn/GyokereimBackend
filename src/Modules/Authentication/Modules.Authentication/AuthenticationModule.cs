@@ -1,7 +1,11 @@
 ﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.BearerToken;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.Options;
 using Modules.Authentication.Infrastructure.Persistence.Seed;
 using Modules.Authentication.Options;
 
@@ -89,6 +93,10 @@ public static class AuthenticationModule
             .AllowAnonymous();
 
         group
+            .MapPost("/refresh", Refresh)
+            .AllowAnonymous();
+
+        group
             .MapGet("/me", Me)
             .RequireAuthorization();
     }
@@ -117,6 +125,34 @@ public static class AuthenticationModule
 
         ClaimsPrincipal principal =
             await signInManager.CreateUserPrincipalAsync(user);
+
+        return Results.SignIn(
+            principal,
+            authenticationScheme: IdentityConstants.BearerScheme);
+    }
+
+    private static async Task<IResult> Refresh(
+        RefreshRequest request,
+        SignInManager<User> signInManager,
+        IOptionsMonitor<BearerTokenOptions> bearerTokenOptions,
+        TimeProvider timeProvider)
+    {
+        if (string.IsNullOrWhiteSpace(request.RefreshToken))
+        {
+            return Results.Unauthorized();
+        }
+
+        BearerTokenOptions options = bearerTokenOptions.Get(IdentityConstants.BearerScheme);
+        AuthenticationTicket? refreshTicket = options.RefreshTokenProtector.Unprotect(request.RefreshToken);
+
+        if (refreshTicket?.Properties.ExpiresUtc is not { } expiresUtc ||
+            timeProvider.GetUtcNow() >= expiresUtc ||
+            await signInManager.ValidateSecurityStampAsync(refreshTicket.Principal) is not User user)
+        {
+            return Results.Unauthorized();
+        }
+
+        ClaimsPrincipal principal = await signInManager.CreateUserPrincipalAsync(user);
 
         return Results.SignIn(
             principal,
