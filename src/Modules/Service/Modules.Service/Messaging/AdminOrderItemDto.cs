@@ -8,4 +8,6 @@ public sealed record AdminOrderItemDto(
     string ServiceName,
     string TrackingCode,
     OrderStatusCode OrderStatusCode,
-    DateTime Created);
+    DateTime Created,
+    decimal Price,
+    bool IsCustomOrder);

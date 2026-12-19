@@ -21,11 +21,14 @@ internal sealed class AdminOrderDetailsQueryHandler(
                         x.Email,
                         x.PhoneNumber,
                         x.Message,
-                        x.Service.Name,
+                        x.ServiceName,
                         x.TrackingCode,
                         x.OrderStatusCode,
                         x.Created,
-                        x.LastModified))
+                        x.LastModified,
+                        x.Price,
+                        x.IsCustomOrder,
+                        x.Summary))
                 .FirstOrDefaultAsync(
                     cancellationToken);
 

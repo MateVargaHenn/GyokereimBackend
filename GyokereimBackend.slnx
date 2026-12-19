@@ -42,6 +42,9 @@
     <Project Path="src/Modules/WebSetting/Modules.WebSetting/Modules.WebSetting.csproj" Id="a631a9df-afa3-4591-a66b-344042688386" />
   </Folder>
   <Folder Name="/tools/" />
+  <Folder Name="/tests/">
+    <Project Path="tests/Modules.Service.Tests/Modules.Service.Tests.csproj" />
+  </Folder>
   <Project Path="docker-compose.dcproj">
     <Build />
   </Project>

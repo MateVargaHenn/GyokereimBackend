@@ -10,4 +10,7 @@ public sealed record AdminOrderDetailsDto(
     string TrackingCode,
     OrderStatusCode OrderStatusCode,
     DateTime Created,
-    DateTime LastModified);
+    DateTime LastModified,
+    decimal Price,
+    bool IsCustomOrder,
+    string? Summary);

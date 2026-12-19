@@ -9,4 +9,5 @@ public sealed record OrderPlacedIntegrationEvent(
     string ServiceName,
     decimal Price,
     string TrackingLink,
-    int ServiceId);
+    int? ServiceId,
+    string? Summary = null);

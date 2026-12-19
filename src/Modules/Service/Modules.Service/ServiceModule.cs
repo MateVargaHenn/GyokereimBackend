@@ -117,6 +117,9 @@ public static class ServiceModule
             "Admin",
             "SuperAdmin"));
 
+        group.MapPost("admin/orders", CreateAdminOrder)
+            .RequireAuthorization(policy => policy.RequireRole("Admin", "SuperAdmin"));
+
         group.MapGet(
     "admin/orders/{id:int}",
     GetAdminOrder)
@@ -132,6 +135,23 @@ public static class ServiceModule
         policy.RequireRole(
             "Admin",
             "SuperAdmin"));
+    }
+
+    private static async Task<IResult> CreateAdminOrder(
+        CreateAdminOrderDto dto,
+        ISender sender,
+        CancellationToken cancellationToken)
+    {
+        Result<int> result = await sender.Send(new CreateAdminOrderCommand(dto), cancellationToken);
+
+        if (result.IsSuccess)
+        {
+            return Results.Created($"/api/services/admin/orders/{result.Value}", new { Id = result.Value });
+        }
+
+        return result.Error.Type == ErrorType.NotFound
+            ? Results.NotFound(result.Error)
+            : Results.BadRequest(result.Error);
     }
 
     private static async Task<IResult> UpdateOrderStatus(

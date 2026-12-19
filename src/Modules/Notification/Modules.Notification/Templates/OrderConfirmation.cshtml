@@ -125,7 +125,7 @@
 
                                         <p style="margin: 8px 0; line-height: 1.5;">
                                             <strong>Ár:</strong>
-                                            @Model.Price.ToString("N0") Ft
+                                            @Model.Price.ToString("#,##0.##", System.Globalization.CultureInfo.GetCultureInfo("hu-HU")) Ft
                                         </p>
 
                                         <p style="margin: 8px 0; line-height: 1.5;">
@@ -139,6 +139,12 @@
                                                 <strong>Telefonszám:</strong>
                                                 @Model.PhoneNumber
                                             </p>
+                                        }
+
+                                        @if (!string.IsNullOrWhiteSpace(Model.Summary))
+                                        {
+                                            <p style="margin: 18px 0 6px 0;"><strong>Az egyedi ajánlat összefoglalója:</strong></p>
+                                            <p style="margin: 0; line-height: 1.6; white-space: pre-line;">@Model.Summary</p>
                                         }
 
                                         @if (!string.IsNullOrWhiteSpace(Model.Message))

@@ -8,6 +8,7 @@ public sealed record OrderNotification(
     string? Message,
     string ServiceName,
     decimal Price,
-    int ServiceId,
-    string TrackingLink
+    int? ServiceId,
+    string TrackingLink,
+    string? Summary = null
 );

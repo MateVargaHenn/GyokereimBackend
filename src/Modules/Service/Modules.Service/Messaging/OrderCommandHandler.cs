@@ -22,7 +22,7 @@ internal sealed class OrderCommandHandler(ServiceDbContext context) : ICommandHa
             request.OrderDto.Email,
             request.OrderDto.PhoneNumber,
             request.OrderDto.Message,
-            service.Id);
+            service);
 
         await _context.Orders.AddAsync(order, cancellationToken);
 
