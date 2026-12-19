@@ -20,10 +20,12 @@ internal sealed class AdminOrdersQueryHandler(
                         x.CustomerName,
                         x.Email,
                         x.PhoneNumber,
-                        x.Service.Name,
+                        x.ServiceName,
                         x.TrackingCode,
                         x.OrderStatusCode,
-                        x.Created))
+                        x.Created,
+                        x.Price,
+                        x.IsCustomOrder))
                 .ToListAsync(cancellationToken);
 
         return Result

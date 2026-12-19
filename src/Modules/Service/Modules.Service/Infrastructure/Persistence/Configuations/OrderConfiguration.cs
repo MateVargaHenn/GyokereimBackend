@@ -43,12 +43,18 @@ internal sealed class OrderConfiguration
 
         builder
             .Property(x => x.ServiceId)
-            .IsRequired();
+            .IsRequired(false);
+
+        builder.Property(x => x.ServiceName).IsRequired();
+        builder.Property(x => x.Price).HasPrecision(18, 2).IsRequired();
+        builder.Property(x => x.IsCustomOrder).IsRequired();
+        builder.Property(x => x.Summary).HasMaxLength(4000);
 
         builder
             .HasOne(x => x.Service)
             .WithMany(x => x.Orders)
-            .HasForeignKey(x => x.ServiceId);
+            .HasForeignKey(x => x.ServiceId)
+            .OnDelete(DeleteBehavior.Cascade);
 
         builder
             .HasIndex(x => x.TrackingCode)

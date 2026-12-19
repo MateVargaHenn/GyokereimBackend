@@ -14,7 +14,7 @@ internal sealed class TrackOrderQueryHandler(ServiceDbContext context) : IQueryH
                             .Select(x => new OrderTrackingDto(
                             
                                 x.TrackingCode,
-                                x.Service.Name,
+                                x.ServiceName,
                                 x.Email,
                                 x.OrderStatus.Name,
                                 x.Created,

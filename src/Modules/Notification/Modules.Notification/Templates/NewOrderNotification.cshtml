@@ -138,13 +138,19 @@
 
                                         <p style="margin: 8px 0;">
                                             <strong>Ár:</strong>
-                                            @Model.Price.ToString("N0") Ft
+                                            @Model.Price.ToString("#,##0.##", System.Globalization.CultureInfo.GetCultureInfo("hu-HU")) Ft
                                         </p>
 
                                     </td>
                                 </tr>
                             </table>
 
+
+                            @if (!string.IsNullOrWhiteSpace(Model.Summary))
+                            {
+                                <h2 style="margin: 28px 0 12px 0; font-size: 18px;">Az egyedi ajánlat összefoglalója</h2>
+                                <p style="margin: 0; line-height: 1.6; white-space: pre-line;">@Model.Summary</p>
+                            }
 
                             @if (!string.IsNullOrWhiteSpace(Model.Message))
                             {

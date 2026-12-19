@@ -20,7 +20,8 @@ internal sealed class OrderPlacedIntegrationEventConsumer(
             message.ServiceName,
             message.Price,
             message.ServiceId,
-            message.TrackingLink);
+            message.TrackingLink,
+            message.Summary);
 
         await notificationSender.SendOrderConfirmationAsync(
             notification,

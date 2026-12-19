@@ -18,17 +18,19 @@ internal sealed class OrderPlacedDomainEventHandler
         CancellationToken cancellationToken)
     {
         Domain.Order order = notification.Order;
-        string frontendUrl = _configuration.GetSection("FRONTEND_URL").Value;
+        string frontendUrl = (_configuration["FRONTEND_URL"]
+            ?? throw new InvalidOperationException("A FRONTEND_URL nincs beállítva.")).TrimEnd('/');
         var integrationEvent = new OrderPlacedIntegrationEvent(
             order.Id,
             order.CustomerName,
             order.Email,
             order.PhoneNumber,
             order.Message,
-            order.Service.Name,
-            order.Service.Price,
-            string.Format($"{frontendUrl}/nyomkovetes/{order.TrackingCode}/{order.Email}"),
-            order.ServiceId);
+            order.ServiceName,
+            order.Price,
+            $"{frontendUrl}/nyomkovetes/{order.TrackingCode}/{Uri.EscapeDataString(order.Email)}",
+            order.ServiceId,
+            order.Summary);
 
         await _publisher.PublishAsync(
             integrationEvent,
